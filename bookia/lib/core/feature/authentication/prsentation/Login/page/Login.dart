@@ -81,16 +81,15 @@ class Login extends StatelessWidget {
 
                   BlocListener<CubitAuthentication, StateScreen>(
                     listener: (context, state) {
-                                          if (state is Loading) {
+                      if (state is Loading) {
                         customDialog(context);
                       } else if (state is Finish) {
                         pop(context);
                         customSnackbar(context, state.correct!);
-                        // pushReplacementUntil(context, KRoutes.newPassword);
-                      }
-                      else if(state is Error){
-                         pop(context);
-                          customSnackbar(context, state.error!);
+                        pushReplacementUntil(context, KRoutes.main);
+                      } else if (state is Error) {
+                        pop(context);
+                        customSnackbar(context, state.error!);
                       }
                     },
                     child: CustomElevatedButton(

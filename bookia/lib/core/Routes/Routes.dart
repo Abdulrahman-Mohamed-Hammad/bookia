@@ -1,3 +1,4 @@
+import 'package:bookia/core/feature/Main/page/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -21,6 +22,8 @@ class KRoutes {
   static String otpScreen = "/otpScreen";
   static String newPassword = "/reset-password";
   static String passwordchaned = "/passwordchaned";
+  static String home = "/home";
+  static String main = "/main";
 
   static var routes = GoRouter(
     routes: [
@@ -58,7 +61,7 @@ class KRoutes {
         path: "$newPassword/:otp",
         builder: (context, state) => BlocProvider(
           create: (context) => CubitAuthentication(),
-          child: CreateNewPassword(otp: state.pathParameters["otp"],),
+          child: CreateNewPassword(otp: state.pathParameters["otp"]),
         ),
       ),
       GoRoute(
@@ -68,6 +71,7 @@ class KRoutes {
           child: Passwordchaned(),
         ),
       ),
+      GoRoute(path: main, builder: (context, state) => Main()),
     ],
   );
 }
@@ -81,13 +85,13 @@ void pushReplacement(BuildContext context, String screen) {
 }
 
 void pushReplacementUntil(BuildContext context, String screen) {
-  context.go(screen,);
-
+  context.go(screen);
 }
-void goNamed(BuildContext context, String screen,Map<String,dynamic>map) {
-  context.goNamed(screen,queryParameters: map);
 
+void goNamed(BuildContext context, String screen, Map<String, dynamic> map) {
+  context.goNamed(screen, queryParameters: map);
 }
+
 void pop(BuildContext context) {
   context.pop(context);
 }

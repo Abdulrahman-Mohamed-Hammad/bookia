@@ -9,9 +9,8 @@ class Finish extends StateScreen {
 
 class Loading extends StateScreen {}
 
-
 class Error extends StateScreen {
-    Error({this.error});
+  Error({this.error});
   String? error;
 }
 

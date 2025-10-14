@@ -1,5 +1,3 @@
-
-
 import 'package:dio/dio.dart';
 
 class EndPont {
@@ -8,6 +6,8 @@ class EndPont {
   static const String forgotPassword = "/forget-password";
   static const String otpCode = "/check-forget-password";
   static const String resetPassword = "/reset-password";
+  static const String slider = "/sliders";
+  static const String bestSeller = "/products-bestseller";
 }
 
 class Api {
@@ -37,6 +37,25 @@ class Api {
       onReceiveProgress: onReceiveProgress,
     );
     return response;
- 
+  }
+
+  static Future<Response<dynamic>?> get({
+    required String path,
+    Object? data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+
+    void Function(int, int)? onReceiveProgress,
+  }) async {
+    var response = await dio.get(
+      path,
+      data: data,
+      queryParameters: queryParameters,
+      options: options,
+      cancelToken: cancelToken,
+      onReceiveProgress: onReceiveProgress,
+    );
+    return response;
   }
 }

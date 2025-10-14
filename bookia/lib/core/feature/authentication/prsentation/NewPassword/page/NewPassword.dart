@@ -17,11 +17,10 @@ import 'package:bookia/core/utils/ConstantFonts.dart';
 
 class CreateNewPassword extends StatelessWidget {
   const CreateNewPassword({super.key, required this.otp});
- final  String? otp;
+  final String? otp;
 
   @override
   Widget build(BuildContext context) {
-    
     var cubit = context.read<CubitAuthentication>();
     return FocusNodeOFF(
       child: Scaffold(
@@ -53,24 +52,31 @@ class CreateNewPassword extends StatelessWidget {
                   showPassword: !cubit.password.showpassword,
                 ),
                 const Gap(38),
-                BlocListener<CubitAuthentication,StateScreen>(listener: (context, state) {
-                 if (state is Loading) {
-                        customDialog(context);
-                      } else if (state is Finish) {
-                        pop(context);
-                        customSnackbar(context, state.correct!);
-                        pushReplacementUntil(context, KRoutes.passwordchaned);
-                      }
-                      else if(state is Error){
-                         pop(context);
-                          customSnackbar(context, state.error!);
-                      }
-                },
-                child: 
-                 CustomElevatedButton(
+                BlocListener<CubitAuthentication, StateScreen>(
+                  listener: (context, state) {
+                    if (state is Loading) {
+                      customDialog(context);
+                    } else if (state is Finish) {
+                      pop(context);
+                      customSnackbar(context, state.correct!);
+                      pushReplacementUntil(context, KRoutes.passwordchaned);
+                    } else if (state is Error) {
+                      pop(context);
+                      customSnackbar(context, state.error!);
+                    }
+                  },
+                  child: CustomElevatedButton(
                     text: "Reset Password $otp",
                     onTap: () {
-                     cubit.onRegisterAndLogin(path: EndPont.resetPassword, user: ModelNewPassword(code:int.parse(otp!),newPassword: cubit.password.controller.text,confirmPassword: cubit.confirmPassword.controller.text));
+                      cubit.onRegisterAndLogin(
+                        path: EndPont.resetPassword,
+                        user: ModelNewPassword(
+                          code: int.parse(otp!),
+                          newPassword: cubit.password.controller.text,
+                          confirmPassword:
+                              cubit.confirmPassword.controller.text,
+                        ),
+                      );
                     },
                   ),
                 ),

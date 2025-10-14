@@ -48,37 +48,49 @@ class Otpscreen extends StatelessWidget {
                     style: Kfont.BigFont(fontSize: 16, color: Kcolors.gray),
                   ),
                   const Gap(30),
-                  Center(child: Pinput(length: 6,controller:cubit.oTp.controller,validator: (value) {
-                    if(value!.length == 6){
-                      return null;
-                    }
-                    return "Invalid";
-                  }, )),
+                  Center(
+                    child: Pinput(
+                      length: 6,
+                      controller: cubit.oTp.controller,
+                      validator: (value) {
+                        if (value!.length == 6) {
+                          return null;
+                        }
+                        return "Invalid";
+                      },
+                    ),
+                  ),
                   const Gap(38),
-                  BlocListener<CubitAuthentication,StateScreen>(
+                  BlocListener<CubitAuthentication, StateScreen>(
                     listener: (context, state) {
-                                            if (state is Loading) {
-                          customDialog(context);
-                        } else if (state is Finish) {
-                          String otp = cubit.oTp.controller.text;
-                          pop(context);
-                          log(cubit.oTp.controller.text);
-                          customSnackbar(context, state.correct!);
-                          log("${KRoutes.newPassword}/${cubit.oTp.controller.text}");
-                         pushReplacement(context, "${KRoutes.newPassword}/$otp",);
-                        }
-                        else if(state is Error){
-                           pop(context);
-                            customSnackbar(context, state.error!);
-                        }
+                      if (state is Loading) {
+                        customDialog(context);
+                      } else if (state is Finish) {
+                        String otp = cubit.oTp.controller.text;
+                        pop(context);
+                        log(cubit.oTp.controller.text);
+                        customSnackbar(context, state.correct!);
+                        log(
+                          "${KRoutes.newPassword}/${cubit.oTp.controller.text}",
+                        );
+                        pushReplacement(context, "${KRoutes.newPassword}/$otp");
+                      } else if (state is Error) {
+                        pop(context);
+                        customSnackbar(context, state.error!);
+                      }
                     },
                     child: CustomElevatedButton(
                       text: "Verify",
                       onTap: () {
-                        if(cubit.formKey.currentState!.validate()){
-                        cubit.onRegisterAndLogin(path: EndPont.otpCode,user: ModelRegister(email: cubit.email.controller.text,oTp: int.parse(cubit.oTp.controller.text)));
+                        if (cubit.formKey.currentState!.validate()) {
+                          cubit.onRegisterAndLogin(
+                            path: EndPont.otpCode,
+                            user: ModelRegister(
+                              email: cubit.email.controller.text,
+                              oTp: int.parse(cubit.oTp.controller.text),
+                            ),
+                          );
                         }
-                        
                       },
                     ),
                   ),

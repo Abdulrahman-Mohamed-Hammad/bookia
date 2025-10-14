@@ -1,5 +1,6 @@
+import 'dart:convert';
 
-
+import 'package:bookia/core/SharedPrefrences/shared_prefrences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,25 +15,24 @@ class CubitAuthentication extends Cubit<StateScreen> {
   ModelTextFormField email = ModelTextFormField();
   ModelTextFormField password = ModelTextFormField();
   ModelTextFormField confirmPassword = ModelTextFormField();
-    ModelTextFormField oTp = ModelTextFormField();
+  ModelTextFormField oTp = ModelTextFormField();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   CubitAuthentication() : super(InitialState()) {}
 
-  void onRegisterAndLogin({
-    required String path,
-    required Model user,
-  }) async {
+  void onRegisterAndLogin({required String path, required Model user}) async {
     emit(Loading());
     var response = await AuthApi.registerAndLogin(user, path);
+
     if (response?.status == 201 || response?.status == 200) {
+      response?.status == 200
+          ? Pref.postString(Pref.userKey, json.encode(response!.toJson()))
+          : null;
       emit(Finish(correct: "Success"));
     } else {
       emit(Error(error: "Invalid"));
     }
   }
-
 }
-
 
 class ModelTextFormField {
   var controller = TextEditingController();

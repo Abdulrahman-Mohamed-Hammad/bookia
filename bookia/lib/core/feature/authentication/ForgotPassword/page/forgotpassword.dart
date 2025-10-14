@@ -48,24 +48,26 @@ class Forgotpassword extends StatelessWidget {
                   controller: cubit.email.controller,
                 ),
                 const Gap(38),
-                BlocListener<CubitAuthentication,StateScreen>(listener: (context, state) {
-                                          if (state is Loading) {
-                        customDialog(context);
-                      } else if (state is Finish) {
-                        pop(context);
-                        customSnackbar(context, state.correct!);
-                        push(context, KRoutes.otpScreen);
-                      }
-                      else if(state is Error){
-                         pop(context);
-                          customSnackbar(context, state.error!);
-                      }
-                },
+                BlocListener<CubitAuthentication, StateScreen>(
+                  listener: (context, state) {
+                    if (state is Loading) {
+                      customDialog(context);
+                    } else if (state is Finish) {
+                      pop(context);
+                      customSnackbar(context, state.correct!);
+                      push(context, KRoutes.otpScreen);
+                    } else if (state is Error) {
+                      pop(context);
+                      customSnackbar(context, state.error!);
+                    }
+                  },
                   child: CustomElevatedButton(
                     text: "Send Code",
                     onTap: () {
-
-                      cubit.onRegisterAndLogin(path: EndPont.forgotPassword, user: ModelRegister(email: cubit.email.controller.text));
+                      cubit.onRegisterAndLogin(
+                        path: EndPont.forgotPassword,
+                        user: ModelRegister(email: cubit.email.controller.text),
+                      );
                     },
                   ),
                 ),

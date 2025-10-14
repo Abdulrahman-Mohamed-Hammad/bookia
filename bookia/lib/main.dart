@@ -1,3 +1,4 @@
+import 'package:bookia/core/SharedPrefrences/shared_prefrences.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:bookia/core/Routes/Routes.dart';
@@ -6,7 +7,10 @@ import 'package:bookia/core/utils/ConstantColors.dart';
 import 'package:bookia/core/utils/screenWidthAndHeight.dart';
 import 'package:device_preview/device_preview.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Pref.init();
   Api.init();
   runApp(
     DevicePreview(

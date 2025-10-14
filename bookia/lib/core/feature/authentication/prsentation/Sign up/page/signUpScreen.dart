@@ -78,16 +78,15 @@ class Signup extends StatelessWidget {
                   const Gap(30),
                   BlocListener<CubitAuthentication, StateScreen>(
                     listener: (context, state) async {
-                                          if (state is Loading) {
+                      if (state is Loading) {
                         customDialog(context);
                       } else if (state is Finish) {
                         pop(context);
                         customSnackbar(context, state.correct!);
                         pushReplacementUntil(context, KRoutes.login);
-                      }
-                      else if(state is Error){
-                         pop(context);
-                          customSnackbar(context, state.error!);
+                      } else if (state is Error) {
+                        pop(context);
+                        customSnackbar(context, state.error!);
                       }
                     },
                     child: CustomElevatedButton(
@@ -99,7 +98,8 @@ class Signup extends StatelessWidget {
                               userName: cubit.userName.controller.text,
                               email: cubit.email.controller.text,
                               password: cubit.password.controller.text,
-                              confirmPassword:cubit.confirmPassword.controller.text,
+                              confirmPassword:
+                                  cubit.confirmPassword.controller.text,
                             ),
                             path: EndPont.register,
                           );
